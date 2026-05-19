@@ -1,0 +1,18 @@
+# Phần 1 – Phân tích lỗi
+
+
+## Lỗi 1: Dùng sai HTTP Method
+Đang cập nhật dữ liệu nhưng lại dùng:
+@PostMapping
+`POST` dùng để tạo mới tài nguyên, còn cập nhật phải dùng:@PutMapping
+
+## Lỗi 2: URL chưa chuẩn RESTful
+Nếu controller đã có: @RequestMapping("/api/v1/products") thì không nên viết thêm `/products` nữa.
+Sai: @PostMapping("/products/{productId}")
+
+
+Đúng: @PutMapping("/{productId}")
+
+
+Endpoint chuẩn sẽ là:PUT /api/v1/products/{productId}
+
